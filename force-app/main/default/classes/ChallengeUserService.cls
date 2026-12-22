@@ -61,5 +61,38 @@ public with sharing class ChallengeUserService {
             update as user recordsToUpdate;
         }
     }
+
+    public static Map<String, List<Id>> getDuplicateUrls (Set<Id> ids){
+
+        if( ids == null ||  ids.isEmpty()  ){
+            return new Map<String, List<Id>>();
+        }
+        Map<String, List<Id>> mapDuplicateurls = new Map<String, List<Id>>();
+        List<ChallengerUser__c> queryRecords = [SELECT id, url__c FROM ChallengerUser__c WHERE Id in : ids WITH USER_MODE];
+        
+
+        for(ChallengerUser__c record : queryRecords){
+
+            if (String.isNotBlank(record.url__c)){
+                String key = record.url__c.trim();
+
+                if(!mapDuplicateurls.containsKey(key)){
+                    mapDuplicateurls.put(key, new List<Id>{record.Id});
+
+                }else{
+                    mapDuplicateurls.get(key).add(record.Id);
+                }
+
+            }
+        }
+        Map<String, list<Id>> duplicateUrls = new Map<String, List<id>>();
+        for(String key : mapDuplicateurls.keySet()){
+            if (mapDuplicateurls.get(key).size() > 1 ){
+                duplicateUrls.get(key, mapDuplicateurls.get(key));
+            }
+
+        }
+        return duplicateUrls;
+    }
     
 }
