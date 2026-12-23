@@ -98,18 +98,33 @@ public with sharing class ChallengeUserService {
     public static String normalizedUrlsForTrigger(String url){
         
         String urlUpdated = url;
-
-            if (!String.isBlank(url)){
-                urlUpdated = url.trim();
-                if (!urlUpdated.startsWithIgnoreCase('https://') && !urlUpdated.startsWithIgnoreCase('http://')) {
-                    urlUpdated = 'https://' + urlUpdated;
-                    
-                }
+        
+        if (!String.isBlank(url)){
+            urlUpdated = url.trim();
+            if (!urlUpdated.startsWithIgnoreCase('https://') && !urlUpdated.startsWithIgnoreCase('http://')) {
+                urlUpdated = 'https://' + urlUpdated;
                 
             }
             
+        }
+        
         return urlUpdated;
         
     }
     
+    public static void updateSpecificUrl (Set<Id> recordIds, Id targetId){
+        
+        List<ChallengerUser__c> lstRecords = [SELECT Id, url__c FROM ChallengerUser__c WHERE id IN : recordIds WITH USER_MODE];
+        
+        Map<Id, ChallengerUser__c> mapChallengerUser = new Map<id, ChallengerUser__c>();
+        mapChallengerUser.putAll(lstRecords);
+        
+        if (mapChallengerUser.containsKey(targetId)){
+            
+            ChallengerUser__c targetRecord = mapChallengerUser.get(targetId);
+            targetRecord.url__c = 'https://salesforce.com';
+            update as user targetRecord;
+        }
+        
+    }
 }
