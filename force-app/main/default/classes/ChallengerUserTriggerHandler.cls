@@ -13,8 +13,27 @@ public with sharing class ChallengerUserTriggerHandler extends TriggerHandler {
 
     protected override void beforeInsert() {
 
+
+
+        if (this.newRecords == null || this.newRecords.isEmpty()){
+            return;
+        }
+        for(challengerUser__c obj : newRecords){
+            obj.url__c = ChallengeUserService.normalizedUrlsForTrigger(obj.url__c);
+        }
+
     }
     protected override void beforeUpdate() {
+        if (this.newRecords == null || this.newRecords.isEmpty() || this.oldMap == null){
+            return;
+        }
+        for (ChallengerUser__c obj : this.newRecords){
+            ChallengerUser__c  oldObj = this.oldMap.get(obj.Id);
+            if(obj.url__c != oldObj.url__c)
+            obj.url__c =  ChallengeUserService.normalizedUrlsForTrigger(obj.url__c);
+            
+        }
+
 
     }
     protected override void beforeDelete() {

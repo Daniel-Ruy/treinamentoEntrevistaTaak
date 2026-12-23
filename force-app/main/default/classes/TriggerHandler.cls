@@ -16,7 +16,7 @@ public virtual class TriggerHandler {
             return;
         }
 
-        addToLoopCount();
+        addToLoopCount();                                           
 
         switch on this.context {
             when BEFORE_INSERT  { this.beforeInsert(); }
