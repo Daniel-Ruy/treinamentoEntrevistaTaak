@@ -24,4 +24,14 @@ public with sharing class ChallengeUserIntegration {
         }
     }
 
+    public static ChallengeUserWrapper getUserDetails(Integer userId){
+
+        String jsonBody = getUser(userId);
+        if(jsonBody == null || String.isBlank(jsonBody)){
+            return null;
+        }
+        return ChallengeUserWrapper.parse(jsonBody);
+    }
+
 }
+
