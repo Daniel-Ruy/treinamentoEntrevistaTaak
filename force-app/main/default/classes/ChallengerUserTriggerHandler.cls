@@ -20,6 +20,12 @@ public with sharing class ChallengerUserTriggerHandler extends TriggerHandler {
         }
         for(challengerUser__c obj : newRecords){
             obj.url__c = ChallengeUserService.normalizedUrlsForTrigger(obj.url__c);
+            if(!String.isBlank(obj.url__c)){
+                ChallengerUserServiceTwo.updateDetailUser(this.newRecords);
+            }
+            else{
+                return;
+            }
         }
 
     }
@@ -31,6 +37,7 @@ public with sharing class ChallengerUserTriggerHandler extends TriggerHandler {
             ChallengerUser__c  oldObj = this.oldMap.get(obj.Id);
             if(obj.url__c != oldObj.url__c)
             obj.url__c =  ChallengeUserService.normalizedUrlsForTrigger(obj.url__c);
+            ChallengerUserServiceTwo.updateDetailUser(this.newRecords);
             
         }
 

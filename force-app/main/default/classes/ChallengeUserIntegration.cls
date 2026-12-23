@@ -1,7 +1,7 @@
 public with sharing class ChallengeUserIntegration {
     
     
-    public static String getUser(Integer userId){
+    public String getUser(Integer userId){
         if(userId == null || userId <= 0){
 
             return null;
