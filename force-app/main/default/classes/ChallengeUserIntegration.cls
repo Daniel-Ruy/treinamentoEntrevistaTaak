@@ -1,7 +1,7 @@
 public with sharing class ChallengeUserIntegration {
     
     
-    public static String getUser(Integer userId){
+    public String getUser(Integer userId){
         if(userId == null || userId <= 0){
 
             return null;
@@ -24,4 +24,14 @@ public with sharing class ChallengeUserIntegration {
         }
     }
 
+    public static ChallengeUserWrapper getUserDetails(Integer userId){
+
+        String jsonBody = getUser(userId);
+        if(jsonBody == null || String.isBlank(jsonBody)){
+            return null;
+        }
+        return ChallengeUserWrapper.parse(jsonBody);
+    }
+
 }
+
